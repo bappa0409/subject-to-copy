@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Routine — Tap to Copy Course Code</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@100..900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.10);
+      --text: #eaf0ff;
+      --muted: rgba(234,240,255,.75);
+      --accent: #22c55e;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: "Exo", sans-serif;
+      background:
+        radial-gradient(900px 450px at 20% 10%, rgba(59,130,246,.25), transparent 60%),
+        radial-gradient(700px 400px at 90% 30%, rgba(34,197,94,.18), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 22px 14px;
+    }
+
+    .wrap{
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom: 14px;
+    }
+
+    h1{
+      font-size: 20px;
+      margin: 0;
+      letter-spacing: .2px;
+    }
+    .sub{
+      margin: 6px 0 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .badge{
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      box-shadow: var(--shadow);
+    }
+
+    .section{
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+    }
+
+    .section-title{
+      padding: 12px 14px;
+      background: rgba(255,255,255,.06);
+      border-bottom: 1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+    }
+
+    .section-title strong{
+      font-size: 14px;
+      letter-spacing: .2px;
+    }
+    .section-title span{
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 12px;
+    }
+
+    @media (min-width: 720px){
+      .grid{
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card{
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 12px 10px;
+      cursor: pointer;
+      transition: transform .12s ease, background-color .12s ease, border-color .12s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover{
+      transform: translateY(-1px);
+      background: var(--card2);
+      border-color: rgba(255,255,255,.18);
+    }
+
+    .top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* NEW: code + subject name in one line */
+    .headline{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: baseline;
+      line-height: 1.25;
+      padding-right: 6px;
+    }
+    .code{
+      font-weight: 800;
+      letter-spacing: .3px;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .subject{
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      opacity: .95;
+    }
+
+    /* NEW: faculty below headline */
+    .faculty{
+      margin: 0 0 8px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .copybtn{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background-color .12s ease, transform .12s ease;
+      flex: 0 0 auto;
+    }
+    .copybtn:hover{ background: rgba(255,255,255,.12); }
+    .copybtn:active{ transform: scale(.98); }
+
+    .meta{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .pill{
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+    }
+
+    .room{
+      color: var(--text);
+      background: rgba(59,130,246,.14);
+      border-color: rgba(59,130,246,.25);
+    }
+
+    .copied{
+      border-color: rgba(34,197,94,.45);
+      background: rgba(34,197,94,.14);
+    }
+
+    .copied-tag{
+      position:absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(34,197,94,.22);
+      border: 1px solid rgba(34,197,94,.45);
+      color: #eafff1;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity .12s ease, transform .12s ease;
+      pointer-events: none;
+    }
+
+    .card.copied .copied-tag{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer{
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Tap a Subject to Copy Course Code</h1>
+        <p class="sub">Click on any card (or the Copy button). It will copy only the course code.</p>
+      </div>
+      <div class="badge" id="status">Ready</div>
+    </header>
+
+    <div class="section">
+      <div class="section-title">
+        <strong>Optional</strong>
+        <span>Saturday & Friday classes</span>
+      </div>
+      <div class="grid">
+
+        <!-- SATURDAY -->
+        <div class="card" data-code="ETE281.12" onclick="copyCode(this)">
+          <div class="copied-tag">Copied!</div>
+          <div class="top">
+            <div class="headline">
+              <span class="code">ETE281.12</span>
+              <span class="subject">Communication Theory</span>
+            </div>
+          </div>
+          <p class="faculty">Mohammad Shamim Waheed</p>
+          <div class="meta">
+            <span class="pill">SAT</span>
+            <span class="pill">11:30 ~ 13:30</span>
+          </div>
+        </div>
+
+        <div class="card" data-code="ETE282.17" onclick="copyCode(this)">
+          <div class="copied-tag">Copied!</div>
+          <div class="top">
+            <div class="headline">
+              <span class="code">ETE282.17</span>
+              <span class="subject">Communication Lab</span>
+            </div>
+          </div>
+          <p class="faculty">Mohammad Shamim Waheed</p>
+          <div class="meta">
+            <span class="pill">SAT</span>
+            <span class="pill">10:00 ~ 11:00</span>
+          </div>
+        </div>
+
+        <!-- FRIDAY -->
+        <div class="card" data-code="CSE345.12" onclick="copyCode(this)">
+          <div class="copied-tag">Copied!</div>
+          <div class="top">
+            <div class="headline">
+              <span class="code">CSE345.12</span>
+              <span class="subject">Information System</span>
+            </div>
+          </div>
+          <p class="faculty">Ashek Seum</p>
+          <div class="meta">
+            <span class="pill">FRI</span>
+            <span class="pill">08:00 ~ 10:00</span>
+          </div>
+        </div>
+
+        <div class="card" data-code="CSE365.14" onclick="copyCode(this)">
+          <div class="copied-tag">Copied!</div>
+          <div class="top">
+            <div class="headline">
+              <span class="code">CSE365.14</span>
+              <span class="subject">Artificial Intelligence</span>
+            </div>
+          </div>
+          <p class="faculty">Khandaker Mohammad Mohi Uddin</p>
+          <div class="meta">
+            <span class="pill">FRI</span>
+            <span class="pill">10:00 ~ 12:00</span>
+          </div>
+        </div>
+
+        <div class="card" data-code="CSE346.16" onclick="copyCode(this)">
+          <div class="copied-tag">Copied!</div>
+          <div class="top">
+            <div class="headline">
+              <span class="code">CSE346.16</span>
+              <span class="subject">Information System Lab</span>
+            </div>
+          </div>
+          <p class="faculty">Ashek Seum</p>
+          <div class="meta">
+            <span class="pill">FRI</span>
+            <span class="pill">15:00 ~ 16:00</span>
+          </div>
+        </div>
+
+        <div class="card" data-code="CSE343.11" onclick="copyCode(this)">
+          <div class="copied-tag">Copied!</div>
+          <div class="top">
+            <div class="headline">
+              <span class="code">CSE343.11</span>
+              <span class="subject">Computer Architecture</span>
+            </div>
+          </div>
+          <p class="faculty">Shahriar Parvej</p>
+          <div class="meta">
+            <span class="pill">FRI</span>
+            <span class="pill">17:00 ~ 19:00</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>Tip: You can share this page to your phone home screen for quick access.</footer>
+  </div>
+
+<script>
+  function resetAll() {
+    document.querySelectorAll(".card").forEach(card => {
+      card.classList.remove("copied");
+      const btn = card.querySelector(".copybtn");
+      if (btn) btn.textContent = "Copy";
+    });
+
+    const status = document.getElementById("status");
+    if (status) status.textContent = "Ready";
+  }
+
+  async function copyCode(cardEl, btnEl = null) {
+    try {
+      // reset others
+      resetAll();
+
+      const code = cardEl.getAttribute("data-code");
+      await navigator.clipboard.writeText(code);
+
+      // highlight card
+      cardEl.classList.add("copied");
+
+      // update status badge
+      const status = document.getElementById("status");
+      if (status) status.textContent = `Copied: ${code}`;
+
+      // if button not passed (card click), find button inside card
+      const btn = btnEl || cardEl.querySelector(".copybtn");
+      if (btn) btn.textContent = "Copied";
+
+      // auto reset after a bit
+      setTimeout(() => {
+        cardEl.classList.remove("copied");
+        if (btn) btn.textContent = "Copy";
+        if (status) status.textContent = "Ready";
+      }, 1200);
+
+    } catch (err) {
+      const status = document.getElementById("status");
+      if (status) status.textContent = "Copy failed (browser blocked clipboard)";
+    }
+  }
+</script>
+
+</body>
+</html>
